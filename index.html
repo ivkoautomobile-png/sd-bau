@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SD Bau GmbH</title>
+  <meta name="description" content="SD Bau GmbH – Stahl. Beton. Präzision. Bau- und Sanierungsarbeiten in NRW." />
+
+  <style>
+    :root{
+      --bg:#050607;
+      --panel:#0b0d10;
+      --panel2:#0f1217;
+      --text:#ffffff;
+      --muted:#b9c0cc;
+      --line:rgba(255,255,255,.12);
+      --accent:#d4af37;
+      --max:1100px;
+      --r:18px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit}
+
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0; z-index:20;
+      background:rgba(5,6,7,.72);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .container{max-width:var(--max);margin:0 auto;padding:0 18px}
+  .topbar__inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:36px 0;
+}
+    .brand{
+      display:flex; align-items:center; gap:12px; min-width:0;
+    }
+.logo{
+  width:125px;
+  height:125px;
+  flex:0 0 auto;
+  border-radius:26px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.06);
+  display:block;
+  object-fit:contain;
+  padding:16px;
+}
+    .brand__text{min-width:0}
+   .brand__title{
+  font-weight:800;
+  letter-spacing:.3px;
+  font-size:28px;
+}
+    .brand__sub{
+      font-size:20px; color:var(--muted);
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+
+    .topbar__cta{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+.btn{
+  display:inline-block;
+  padding:18px 32px;
+  border-radius:20px;
+  border:1px solid var(--line);
+  text-decoration:none;
+  font-weight:700;
+  font-size:20px;
+  background:rgba(255,255,255,.04);
+}
+    .btn--accent{
+      background:rgba(212,175,55,.16);
+      border-color:rgba(212,175,55,.35);
+      color:var(--text);
+    }
+
+    /* Hero */
+    .hero{
+      position:relative;
+      min-height:62vh;
+      display:flex;
+      align-items:center;
+      padding:62px 0;
+      border-bottom:1px solid var(--line);
+      overflow:hidden;
+    }
+    .hero__bg{
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.88)),
+        url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1800&q=80");
+      background-size:cover;
+      background-position:center;
+      filter:contrast(1.05) saturate(.95);
+      transform:scale(1.02);
+    }
+    .hero__content{
+      position:relative;
+      width:100%;
+    }
+
+    .hero__card{
+      max-width:720px;
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:rgba(5,6,7,.58);   /* <-- opacity für die Überschrift/Box */
+      backdrop-filter: blur(10px);
+      padding:22px 18px;
+    }
+
+    .kicker{
+      display:inline-block;
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin-bottom:10px;
+    }
+    h1{
+      font-size:50px;
+      line-height:1.12;
+      margin-bottom:12px;
+      letter-spacing:.2px;
+    }
+    .lead{
+      color:var(--muted);
+      font-size:16px;
+      max-width:58ch;
+      margin-bottom:16px;
+    }
+    .hero__badges{
+      display:flex; flex-wrap:wrap; gap:8px;
+      margin-top:10px;
+    }
+    .badge{
+      font-size:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+    }
+
+    /* Sections */
+    section{padding:54px 0}
+    .section__title{
+      font-size:22px;
+      margin-bottom:14px;
+      letter-spacing:.2px;
+    }
+    .section__sub{
+      color:var(--muted);
+      max-width:70ch;
+    }
+
+    .grid{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+    .card{
+      border-radius:var(--r);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      padding:18px;
+      min-height:140px;
+    }
+    .card h3{
+      font-size:16px;
+      margin-bottom:8px;
+    }
+    .card p{color:var(--muted); font-size:14px}
+
+    /* Kontakt + Daten */
+    .split{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+      margin-top:22px;
+    }
+    .box{
+      border-radius:var(--r);
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      padding:18px;
+    }
+    .box h3{font-size:16px;margin-bottom:10px}
+    .list{
+      display:grid;
+      gap:10px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .row{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      border-bottom:1px dashed rgba(255,255,255,.10);
+      padding-bottom:8px;
+    }
+    .row:last-child{border-bottom:none;padding-bottom:0}
+    .key{color:rgba(255,255,255,.78)}
+    .val{color:var(--muted); text-align:right; word-break:break-word}
+
+    footer{
+      border-top:1px solid var(--line);
+      padding:26px 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr; }
+      .split{grid-template-columns:1fr}
+      h1{font-size:32px}
+      .hero{min-height:58vh}
+      .topbar__cta{gap:8px}
+      .btn{font-size:13px}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar__inner">
+        <div class="brand">
+          <!-- LOGO: Lege deine Datei als "logo.svg" oder "logo.png" in den gleichen Ordner -->
+          <img class="logo" src="logo.svg" alt="SD Bau Logo" onerror="this.onerror=null;this.src='logo.png';" />
+          <div class="brand__text">
+            <div class="brand__title">SD Bau GmbH</div>
+            <div class="brand__sub">SiGeKo · Innenausbau · Trockenbau · Neuss / NRW</div>
+          </div>
+        </div>
+
+        <div class="topbar__cta">
+          <a class="btn" href="#leistungen">Leistungen</a>
+          <a class="btn btn--accent" href="#kontakt">Kontakt</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" aria-label="Hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+
+    <div class="container hero__content">
+      <div class="hero__card">
+<div class="kicker">Sicherheit · Ausbau · Struktur</div>
+
+<h1>SiGeKo, Innenausbau & Trockenbau — zuverlässig umgesetzt.</h1>
+
+<p class="lead">
+  SD Bau GmbH unterstützt Bau- und Industrieprojekte mit Sicherheits- und
+  Gesundheitsschutzkoordination (SiGeKo) sowie professionellem Innenausbau
+  und Trockenbau – sauber, termintreu und praxisnah.
+</p>
+
+        <div class="topbar__cta" style="justify-content:flex-start">
+          <a class="btn btn--accent" href="mailto:bau.sd.ug@gmail.com">E-Mail schreiben</a>
+          <a class="btn" href="tel:+491634682912">Anrufen</a>
+        </div>
+
+    
+      </div>
+    </div>
+  </header>
+
+  <!-- LEISTUNGEN -->
+<section id="leistungen">
+  <div class="container">
+    <h2 class="section__title">Leistungen</h2>
+    <p class="section__sub">
+      Sicherheitstechnische Betreuung und Bauleistungen aus einer Hand.
+      Zuverlässig, professionell und praxisnah.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Vermittlung von Arbeitskräften</h3>
+        <p>
+          Qualifizierte Fachkräfte im Bereich Arbeitssicherheit
+          für Baustellen, Industrieanlagen und Großprojekte.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Sicherheits- & Gesundheitsschutzkoordination (SiGeKo)</h3>
+        <p>
+          Koordination gemäß Baustellenverordnung zur Einhaltung
+          aller gesetzlichen Sicherheitsvorgaben.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Sicherheitsposten</h3>
+        <p>
+          Bereitstellung von Sicherheitspersonal zur Überwachung
+          gefährlicher Arbeitsbereiche.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Trockenbau</h3>
+        <p>
+          Innenausbau, Trennwände, Deckenarbeiten und moderne
+          Raumgestaltungssysteme.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Sanierungsarbeiten</h3>
+        <p>
+          Modernisierung und Instandsetzung von Bestandsgebäuden
+          und gewerblichen Objekten.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Innenausbau & Ausbauarbeiten</h3>
+        <p>
+          Bodenarbeiten, Oberflächen, Renovierung und
+          hochwertige Ausführungsarbeiten.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- KONTAKT + UNTERNEHMENSDATEN -->
+  <section id="kontakt">
+    <div class="container">
+      <h2 class="section__title">Kontakt & Unternehmensdaten</h2>
+      <p class="section__sub">Alle Angaben direkt griffbereit (auch für Impressum/Angebote).</p>
+
+      <div class="split">
+        <div class="box">
+          <h3>Kontakt</h3>
+          <div class="list">
+            <div class="row">
+              <div class="key">E-Mail</div>
+              <div class="val"><a href="mailto:bau.sd.ug@gmail.com">bau.sd.ug@gmail.com</a></div>
+            </div>
+            <div class="row">
+  <div class="key">Telefon</div>
+  <div class="val">
+    <a href="tel:+491634682912">+49 163 4682912</a>
+  </div>
+</div>
+            <div class="row">
+              <div class="key">Adresse</div>
+              <div class="val">Hammfelddamm 4a, 41460 Neuss</div>
+            </div>
+            <div class="row">
+              <div class="key">Geschäftsführer</div>
+              <div class="val">Zhulien Zhelyazkov</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;color:var(--muted);font-size:13px">
+            Tipp: Wenn du willst, setze hier später noch WhatsApp-Link oder Google Maps Link rein.
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Rechnungsdaten</h3>
+          <div class="list">
+            <div class="row">
+              <div class="key">Finanzamt</div>
+              <div class="val">Neuss</div>
+            </div>
+            <div class="row">
+              <div class="key">Steuernummer</div>
+              <div class="val">121/5770/1455</div>
+            </div>
+            <div class="row">
+              <div class="key">USt-IdNr.</div>
+              <div class="val">DE455995034</div>
+            </div>
+            <div class="row">
+              <div class="key">Bank</div>
+              <div class="val">Sparkasse Neuss</div>
+            </div>
+            <div class="row">
+              <div class="key">IBAN</div>
+              <div class="val">DE71 3055 0000 0093 7029 00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 SD Bau GmbH · Hammfelddamm 4a · 41460 Neuss · Geschäftsführer: Zhulien Zhelyazkov
+    </div>
+  </footer>
+
+</body>
+</html>
