@@ -232,6 +232,58 @@
       .topbar__cta{gap:8px}
       .btn{font-size:13px}
     }
+    /* --- Mobile Header Fix (iPhone etc.) --- */
+.topbar__inner{
+  padding:14px 0;
+  gap:12px;
+}
+
+.brand{
+  gap:10px;
+}
+
+/* Logo kleiner */
+.logo{
+  width:56px;
+  height:56px;
+  padding:8px;
+  border-radius:16px;
+}
+
+/* Text kleiner + nicht in 3 Zeilen auseinanderfallen */
+.brand__title{
+  font-size:18px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.brand__sub{
+  font-size:13px;
+  white-space:normal;          /* darf umbrechen statt "SiG..." */
+  overflow:visible;
+  text-overflow:clip;
+}
+
+/* Buttons kompakter */
+.btn{
+  padding:10px 14px;
+  border-radius:14px;
+  font-size:14px;
+}
+
+/* Buttons untereinander, wenn zu eng */
+.topbar__cta{
+  flex-direction:column;
+  align-items:flex-end;
+  gap:8px;
+}
+.hero__card{
+  padding:18px 16px;
+  border-radius:18px;
+}
+.kicker{ font-size:11px; }
+.lead{ font-size:15px; }
   </style>
 </head>
 
